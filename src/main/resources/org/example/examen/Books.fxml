@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17.0.2"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.examen.fx.BooksController"
+      padding="10">
+
+    <TableView fx:id="tableBooks" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTitle" text="Title" prefWidth="200"/>
+            <TableColumn fx:id="colCategory" text="Category" prefWidth="100"/>
+            <TableColumn fx:id="colYear" text="Year" prefWidth="80"/>
+            <TableColumn fx:id="colAvailable" text="Available" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <VBox spacing="5">
+            <Label text="Title"/>
+            <TextField fx:id="txtTitle"/>
+            <Label text="Category"/>
+            <TextField fx:id="txtCategory"/>
+            <Label text="Year"/>
+            <TextField fx:id="txtYear"/>
+            <Label text="Author"/>
+            <ComboBox fx:id="comboAuthor"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Button text="Add" onAction="#handleAdd" maxWidth="100"/>
+            <Button text="Update" onAction="#handleUpdate" maxWidth="100"/>
+            <Button text="Delete" onAction="#handleDelete" maxWidth="100"/>
+            <Button text="Clear" onAction="#handleClear" maxWidth="100"/>
+        </VBox>
+    </HBox>
+
+</VBox>

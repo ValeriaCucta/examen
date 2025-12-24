@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="library.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="0"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1553"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="authors" custom_title="0" dock_id="2" table="4,7:mainauthors"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000002fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000000000000000fb000000160064006f0063006b00420072006f00770073006500320100000000ffffffff0000011800ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1">-- schema_data.sql
+-- Creare tabele
+
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS authors (
+    author_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name TEXT NOT NULL,
+    country TEXT
+);
+
+CREATE TABLE IF NOT EXISTS books (
+    book_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    category TEXT,
+    publish_year INTEGER,
+    author_id INTEGER NOT NULL,
+    is_available INTEGER DEFAULT 1,
+    FOREIGN KEY(author_id) REFERENCES authors(author_id)
+);
+
+CREATE TABLE IF NOT EXISTS loans (
+    loan_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    book_id INTEGER NOT NULL,
+    borrower_name TEXT NOT NULL,
+    loan_date TEXT NOT NULL,
+    due_date TEXT NOT NULL,
+    return_date TEXT,
+    FOREIGN KEY(book_id) REFERENCES books(book_id)
+);
+
+-- Inserare autori
+INSERT INTO authors(full_name, country) VALUES
+('J.K. Rowling', 'UK'),
+('George Orwell', 'UK'),
+('Mark Twain', 'USA');
+
+-- Inserare cărți
+INSERT INTO books(title, category, publish_year, author_id, is_available) VALUES
+('Harry Potter', 'Fantasy', 1997, 1, 1),
+('1984', 'Dystopia', 1949, 2, 1),
+('Animal Farm', 'Dystopia', 1945, 2, 1),
+('Adventures of Tom Sawyer', 'Adventure', 1876, 3, 1),
+('The Adventures of Huckleberry Finn', 'Adventure', 1884, 3, 1);
+
+-- Exemplu împrumut
+INSERT INTO loans(book_id, borrower_name, loan_date, due_date, return_date) VALUES
+(1, 'Ion Popescu', '2025-12-01', '2025-12-15', NULL);
+</sql><current_tab id="0"/></tab_sql></sqlb_project>

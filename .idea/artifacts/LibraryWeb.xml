@@ -1,0 +1,13 @@
+<component name="ArtifactManager">
+  <artifact type="war" name="LibraryWeb">
+    <output-path>$PROJECT_DIR$/out/artifacts/LibraryWeb</output-path>
+    <root id="archive" name="LibraryWeb.war">
+      <element id="javaee-facet-resources" facet="examen/web/Web" />
+      <element id="directory" name="WEB-INF">
+        <element id="directory" name="classes">
+          <element id="module-output" name="examen" />
+        </element>
+      </element>
+    </root>
+  </artifact>
+</component>

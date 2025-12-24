@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.examen.fx.MainController">
+    <top>
+        <MenuBar>
+            <Menu text="Menu">
+                <MenuItem fx:id="menuBooks" text="Books" onAction="#handleMenu"/>
+                <MenuItem fx:id="menuLoans" text="Loans" onAction="#handleMenu"/>
+                <SeparatorMenuItem/>
+                <MenuItem fx:id="menuExit" text="Exit" onAction="#handleMenu"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <AnchorPane fx:id="contentPane"/>
+    </center>
+</BorderPane>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17.0.2"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.examen.fx.LoansController"
+      padding="10">
+
+    <TableView fx:id="tableLoans" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colLoanId" text="Loan ID" prefWidth="70"/>
+            <TableColumn fx:id="colBookId" text="Book ID" prefWidth="70"/>
+            <TableColumn fx:id="colBorrower" text="Borrower" prefWidth="150"/>
+            <TableColumn fx:id="colLoanDate" text="Loan Date" prefWidth="100"/>
+            <TableColumn fx:id="colDueDate" text="Due Date" prefWidth="100"/>
+            <TableColumn fx:id="colReturnDate" text="Return Date" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <VBox spacing="5">
+            <Label text="Borrower Name"/>
+            <TextField fx:id="txtBorrower"/>
+            <Label text="Select Book"/>
+            <ComboBox fx:id="comboBooks"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Button text="Loan" onAction="#handleLoan" maxWidth="100"/>
+            <Button text="Return" onAction="#handleReturn" maxWidth="100"/>
+        </VBox>
+    </HBox>
+
+</VBox>
